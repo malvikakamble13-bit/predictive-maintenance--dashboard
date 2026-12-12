@@ -1,0 +1,10 @@
+services:
+  predictive-maintenance:
+    build: .
+    container_name: predictive-maintenance-dashboard
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    # Optional: uncomment and set a webhook URL you control to receive alert POSTs.
+    # environment:
+    #   WEBHOOK_URL: "https://example.com/your-webhook"

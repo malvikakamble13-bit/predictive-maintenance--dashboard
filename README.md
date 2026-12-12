@@ -1,197 +1,116 @@
-# Predictive Maintenance Dashboard with Real-Time Alerts
+# Predictive Maintenance Dashboard
 
-An end-to-end Predictive Maintenance Dashboard that uses Machine Learning to monitor industrial equipment, predict potential failures, and generate real-time alerts based on sensor readings.
+An end-to-end academic demonstration of predictive maintenance for industrial equipment. The application simulates streaming sensor readings, estimates the probability of equipment failure within the next 24 hours using a Random Forest classifier, displays live metrics on a web dashboard, and creates alerts when the predicted risk crosses a configurable threshold.
 
-## Project Overview
+> **Data and model note:** This project uses synthetic sensor data and a synthetic failure-labeling rule for demonstration. It is not validated for real industrial equipment and must not be used to make operational safety decisions.
 
-Predictive maintenance helps identify possible equipment failures before they occur. This project demonstrates an intelligent monitoring system that collects simulated sensor data, processes it using a Machine Learning model, and displays equipment health information through an interactive web dashboard.
+## Features
 
-The system predicts the probability of equipment failure within the next 24 hours and generates an alert when the predicted failure probability reaches or exceeds 70%.
+- Simulated live sensor stream with five metrics: temperature, vibration, pressure, rotational speed (RPM), and humidity.
+- Random Forest binary classifier (`failure within 24 hours` / `no failure within 24 hours`).
+- Live dashboard with current readings, predicted failure probability, risk status, and recent alerts.
+- Alert creation when predicted failure probability is at least **70%**.
+- Alert history available through the API and dashboard.
+- REST API built with FastAPI.
+- Docker and Docker Compose deployment.
+- Basic health and model-information endpoints.
 
-## Objectives
-
-- Simulate real-time industrial sensor data.
-- Monitor multiple equipment parameters.
-- Apply Machine Learning for failure prediction.
-- Display live sensor readings through an interactive dashboard.
-- Generate automated alerts for high-risk conditions.
-- Containerize the application using Docker.
-
-## Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Backend development |
-| FastAPI | REST API development |
-| Scikit-learn | Machine Learning |
-| Random Forest | Failure prediction model |
-| NumPy | Numerical operations |
-| HTML | Dashboard structure |
-| CSS | Dashboard styling |
-| JavaScript | Interactive dashboard |
-| Chart.js | Data visualization |
-| Docker | Application containerization |
-
-## System Features
-
-### 1. Sensor Data Monitoring
-
-The application simulates five different industrial sensor measurements:
-
-- Temperature (°C)
-- Vibration (mm/s)
-- Pressure (bar)
-- Rotational Speed (RPM)
-- Humidity (%)
-
-### 2. Machine Learning Prediction
-
-A Random Forest Classifier is trained using synthetic historical sensor data.
-
-The model performs binary classification:
-
-- 0 – No predicted failure
-- 1 – Predicted failure within 24 hours
-
-It also calculates a failure probability for each new sensor reading.
-
-### 3. Interactive Dashboard
-
-The dashboard displays:
-
-- Live sensor measurements
-- Predicted failure probability
-- Equipment risk status
-- Failure probability trend
-- Recent alerts
-- Model information
-
-### 4. Real-Time Alert System
-
-The application monitors the predicted failure probability.
-
-**Alert Threshold: 70%**
-
-When the predicted failure probability reaches or exceeds 70%, the application generates a high-risk alert.
-
-### 5. Docker Deployment
-
-Docker is used to containerize the application and simplify deployment.
-
-## Project Architecture
+## Architecture
 
 ```text
-Sensor Data Simulator
-        |
-        v
-   FastAPI Backend
-        |
-        v
- Random Forest Model
-        |
-        v
- Failure Probability
-        |
-        v
-   Alert Detection
-        |
-        v
- Interactive Dashboard
+Synthetic Sensor Generator
+          |
+          v
+   FastAPI Application <----> Random Forest Model
+          |                           |
+          v                           v
+     REST API                 Failure probability
+          |
+          +------> Dashboard (HTML/CSS/JavaScript)
+          |
+          +------> Alert event history
 ```
 
-## Project Structure
+## Project structure
 
 ```text
 predictive-maintenance-dashboard/
-│
 ├── app/
 │   ├── __init__.py
 │   ├── main.py
 │   ├── model.py
 │   ├── simulator.py
-│   │
 │   └── static/
 │       ├── index.html
 │       ├── styles.css
 │       └── dashboard.js
-│
 ├── tests/
 │   └── test_model.py
-│
-├── requirements.txt
-├── Dockerfile
-├── docker-compose.yml
 ├── .dockerignore
 ├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
 └── README.md
 ```
 
-## Installation and Setup
+## Requirements
 
-### Prerequisites
+- Python 3.10 or newer, or Docker Desktop.
+- Git (for uploading the project to GitHub).
 
-- Python 3.10 or above
-- Visual Studio Code
-- Git
-- Docker Desktop (optional)
+## Run locally
 
-### Step 1: Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/predictive-maintenance-dashboard.git
-```
-
-### Step 2: Navigate to the Project
-
-```bash
 cd predictive-maintenance-dashboard
 ```
 
-### Step 3: Create a Virtual Environment
+### 2. Create and activate a virtual environment
+
+macOS / Linux:
 
 ```bash
 python3 -m venv .venv
-```
-
-Activate it on macOS/Linux:
-
-```bash
 source .venv/bin/activate
 ```
 
-### Step 4: Install Dependencies
+Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 5: Run the Application
+### 4. Start the application
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-### Step 6: Open the Dashboard
+Open **http://127.0.0.1:8000** in your browser.
 
-Open your browser and visit:
+Interactive API documentation is available at **http://127.0.0.1:8000/docs**.
 
-http://127.0.0.1:8000
+## Run with Docker
 
-API Documentation:
-
-http://127.0.0.1:8000/docs
-
-## Docker Deployment
-
-To build and start the application using Docker:
+Make sure Docker Desktop is running, then execute:
 
 ```bash
 docker compose up --build
 ```
 
-Open:
+Optional webhook delivery can be enabled by adding `WEBHOOK_URL` to the `environment` section of `docker-compose.yml` before starting the container. Only use a webhook endpoint you own or are authorized to use.
 
-http://localhost:8000
+Open **http://localhost:8000**.
 
 To stop the application:
 
@@ -199,59 +118,69 @@ To stop the application:
 docker compose down
 ```
 
-## API Endpoints
+## API endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Dashboard |
+| GET | `/` | Dashboard interface |
 | GET | `/api/health` | Application health |
 | GET | `/api/live` | Latest sensor readings and prediction |
-| GET | `/api/history` | Sensor reading history |
-| GET | `/api/alerts` | Alert history |
-| GET | `/api/model-info` | Machine Learning model information |
+| GET | `/api/history` | Recent sensor readings |
+| GET | `/api/alerts` | Recent alert events |
+| GET | `/api/model-info` | Model type, features, and threshold |
+
+Example response from `/api/live`:
+
+```json
+{
+  "timestamp": "2026-01-01T12:00:00+00:00",
+  "sensors": {
+    "temperature": 72.4,
+    "vibration": 3.1,
+    "pressure": 6.2,
+    "rpm": 1480,
+    "humidity": 43.5
+  },
+  "failure_probability": 0.18,
+  "risk_level": "LOW",
+  "alert": false
+}
+```
+
+Values are illustrative; live values change as the simulator runs.
+
+## How the prediction works
+
+1. The simulator generates five sensor measurements.
+2. A synthetic historical dataset is generated to demonstrate model training.
+3. A Random Forest classifier learns a binary target: whether the synthetic operating condition represents a possible failure within 24 hours.
+4. Each new sensor reading is passed to the model.
+5. The model returns a failure probability between 0 and 1.
+6. When probability is greater than or equal to `0.70`, the application records an alert.
+
+The target is a demonstration rule, not a verified physical failure model. A production implementation would require real, time-aligned equipment history, confirmed failure labels, validation across machines and time periods, monitoring for sensor drift, and an operationally approved alert policy.
+
+## Alert behavior
+
+The default threshold is `0.70` (70%). The API records an alert event when a new reading crosses the threshold. The dashboard shows the latest alert events. Alerts are recorded in application memory and can optionally be delivered to a webhook. Set the `WEBHOOK_URL` environment variable to a destination you control; the application sends a JSON POST when a new high-risk alert is recorded. No email or SMS provider is configured by default.
 
 ## Testing
 
-Run the automated tests using:
+Install dependencies, then run:
 
 ```bash
 pytest
 ```
 
-The tests verify the training dataset structure and the model's probability prediction output.
+## Limitations and future improvements
 
-## Expected Results
+- Replace synthetic data with real sensor streams or Apache Kafka.
+- Persist readings and alerts in a database.
+- Add authenticated users and role-based access.
+- Integrate email, SMS, or webhook notifications.
+- Add model evaluation, time-based validation, drift detection, and retraining.
+- Configure equipment-specific thresholds with domain experts.
 
-The completed application demonstrates:
+## License
 
-- Continuous simulated sensor monitoring.
-- Machine Learning-based failure probability prediction.
-- Interactive visualization of sensor measurements.
-- Automated high-risk alert generation.
-- REST API integration.
-- Docker-based deployment.
-
-## Future Enhancements
-
-- Apache Kafka integration for actual streaming sensor data.
-- Database integration for historical records.
-- Email and SMS notifications.
-- Advanced Machine Learning models such as XGBoost.
-- Equipment-specific prediction models.
-- Sensor drift detection and model retraining.
-
-## Limitations
-
-This academic implementation uses simulated sensor readings and synthetically generated training labels. The prediction results demonstrate the workflow and are not validated against real industrial equipment failures. The current alert system records events within application memory rather than sending actual email or SMS notifications.
-
-## Conclusion
-
-The Predictive Maintenance Dashboard demonstrates how Machine Learning, sensor monitoring, real-time analytics, and automated alerts can work together to support proactive equipment maintenance.
-
-The project provides an end-to-end academic implementation of a predictive maintenance system using Python, FastAPI, Scikit-learn, JavaScript, and Docker.
-
----
-
-**Project:** Predictive Maintenance Dashboard with Real-Time Alerts  
-**Category:** Machine Learning | Data Engineering | Predictive Analytics  
-**Status:** Academic Project
+This project is provided for educational and demonstration purposes. You may add a license file if your institution requires one.

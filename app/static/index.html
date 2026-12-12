@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Predictive Maintenance | Operations Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">PM</div><div><strong>MaintenIQ</strong><small>OPERATIONS PLATFORM</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="/"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#sensors"><span>⌁</span> Sensor monitoring</a>
+      <a class="nav-item" href="#alerts"><span>⚑</span> Alerts <b id="sidebar-alert-count">0</b></a>
+      <div class="sidebar-bottom"><div class="live-dot"></div><span>Simulation running</span><small>Refresh: 2 seconds</small></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">INDUSTRIAL ANALYTICS / OVERVIEW</p><h1>Predictive Maintenance</h1><p class="subtitle">Monitor equipment health and identify potential failures before they happen.</p></div>
+        <div class="top-status"><span class="live-dot"></span> LIVE SIMULATION <span id="last-updated">Waiting for data…</span></div>
+      </header>
+
+      <section class="summary-grid">
+        <article class="summary-card"><div class="card-top"><span>Failure probability</span><span class="metric-icon purple">%</span></div><div class="metric-value" id="probability">--%</div><div class="metric-foot">Predicted within next 24 hours</div></article>
+        <article class="summary-card"><div class="card-top"><span>Equipment status</span><span class="metric-icon green">●</span></div><div class="metric-value" id="risk-level">LOADING</div><div class="metric-foot" id="risk-caption">Evaluating sensor readings</div></article>
+        <article class="summary-card"><div class="card-top"><span>Active alerts</span><span class="metric-icon orange">!</span></div><div class="metric-value" id="alert-count">0</div><div class="metric-foot">High-risk events recorded</div></article>
+        <article class="summary-card"><div class="card-top"><span>Model</span><span class="metric-icon blue">AI</span></div><div class="metric-value model-name">Random Forest</div><div class="metric-foot">Binary classification</div></article>
+      </section>
+
+      <section id="sensors" class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">LIVE TELEMETRY</p><h2>Sensor measurements</h2></div><span class="section-note">Illustrative simulated equipment · Unit values shown below</span></div>
+        <div class="sensor-grid">
+          <article class="sensor-card"><div class="sensor-heading"><span>Temperature</span><span>°C</span></div><div class="sensor-value" id="temperature">--</div><div class="bar"><i id="temperature-bar"></i></div><small>Operating temperature</small></article>
+          <article class="sensor-card"><div class="sensor-heading"><span>Vibration</span><span>mm/s</span></div><div class="sensor-value" id="vibration">--</div><div class="bar"><i id="vibration-bar"></i></div><small>Machine vibration</small></article>
+          <article class="sensor-card"><div class="sensor-heading"><span>Pressure</span><span>bar</span></div><div class="sensor-value" id="pressure">--</div><div class="bar"><i id="pressure-bar"></i></div><small>System pressure</small></article>
+          <article class="sensor-card"><div class="sensor-heading"><span>Rotational speed</span><span>RPM</span></div><div class="sensor-value" id="rpm">--</div><div class="bar"><i id="rpm-bar"></i></div><small>Motor speed</small></article>
+          <article class="sensor-card"><div class="sensor-heading"><span>Humidity</span><span>%</span></div><div class="sensor-value" id="humidity">--</div><div class="bar"><i id="humidity-bar"></i></div><small>Ambient humidity</small></article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">TREND ANALYSIS</p><h2>Failure probability trend</h2></div><span class="chart-legend"><i></i> Risk probability</span></div><div class="chart-wrap"><canvas id="riskChart"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">MODEL OUTPUT</p><h2>Risk assessment</h2></div></div><div class="gauge" id="gauge"><div class="gauge-inner"><strong id="gauge-value">--%</strong><span>Failure risk</span></div></div><div class="threshold-row"><span>Alert threshold</span><strong>70%</strong></div><div class="threshold-track"><i></i></div><p class="small-muted">An alert is recorded when predicted probability reaches or exceeds 70%.</p></article>
+      </section>
+
+      <section id="alerts" class="panel alerts-panel"><div class="panel-heading"><div><p class="eyebrow">EVENT MANAGEMENT</p><h2>Recent alerts</h2></div><span class="alert-tag">AUTOMATED MONITORING</span></div><div id="alert-list" class="alert-list"><div class="empty-state">No alerts recorded yet. Monitoring sensor readings…</div></div></section>
+      <footer>MaintenIQ · Academic demonstration · Synthetic data · Not for operational safety decisions</footer>
+    </main>
+  </div>
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>
